@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gilmanusidki | Digital Marketing Specialist</title>
+        
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        
+    <style>
+        :root {
+            /* Enhanced Color Palette */
+            --primary-color: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary-color: #06d6a0;
+            --accent-color: #f59e0b;
+            --accent-pink: #ec4899;
+            --bg-dark: #0a0a1a;
+            --bg-darker: #050510;
+            --bg-card: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+                        
+            /* Gradient Collections */
+            --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #06d6a0 50%, #f59e0b 100%);
+            --gradient-secondary: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #06d6a0 100%);
+            --gradient-accent: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #8b5cf6 100%);
+            --gradient-card: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(6, 214, 160, 0.1) 100%);
+                        
+            /* Shadows & Effects */
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-colored: 0 25px 50px -12px rgba(139, 92, 246, 0.25);
+            --glow: 0 0 50px rgba(139, 92, 246, 0.3);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+        /* Enhanced Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at top, var(--bg-dark) 0%, var(--bg-darker) 100%);
+        }
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:                 radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),                radial-gradient(circle at 80% 20%, rgba(6, 214, 160, 0.15) 0%, transparent 50%),                radial-gradient(circle at 40% 40%, rgba(245, 158, 11, 0.15) 0%, transparent 50%),                radial-gradient(circle at 60% 70%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+            animation: float 25s ease-in-out infinite;
+        }
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:                 linear-gradient(45deg, transparent 30%, rgba(139, 92, 246, 0.03) 50%, transparent 70%),                linear-gradient(-45deg, transparent 30%, rgba(6, 214, 160, 0.03) 50%, transparent 70%);
+            animation: shimmer 20s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg) scale(1); opacity: 0.8; }
+            25% { transform: translate(30px, -30px) rotate(90deg) scale(1.1); opacity: 0.6; }
+            50% { transform: translate(-20px, 20px) rotate(180deg) scale(0.9); opacity: 1; }
+            75% { transform: translate(20px, 30px) rotate(270deg) scale(1.05); opacity: 0.7; }
+        }
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+        /* Enhanced Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+            padding: 1.2rem 0;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            animation: glow-text 3s ease-in-out infinite alternate;
+        }
+        .logo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            opacity: 0;
+            animation: text-shimmer 2s ease-in-out infinite;
+        }
+        @keyframes glow-text {
+            0% { filter: drop-shadow(0 0 5px rgba(139, 92, 246, 0.3)); }
+            100% { filter: drop-shadow(0 0 15px rgba(139, 92, 246, 0.6)); }
+        }
+        @keyframes text-shimmer {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 0.3; }
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            font-weight: 500;
+            padding: 0.5rem 0;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+            transform: translateY(-1px);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+        .mobile-menu span {
+            width: 28px;
+            height: 3px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        .mobile-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .mobile-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .mobile-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+        /* Enhanced Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content {
+            max-width: 900px;
+            padding: 0 2rem;
+            z-index: 2;
+        }
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            animation: hero-glow 4s ease-in-out infinite alternate, float-text 6s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+        }
+        .hero-title::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            animation: text-wave 8s ease-in-out infinite;
+        }
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards, text-float 8s ease-in-out infinite 2s;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        @keyframes hero-glow {
+            0% { filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.4)); transform: scale(1); }
+            100% { filter: drop-shadow(0 0 40px rgba(6, 214, 160, 0.6)); transform: scale(1.02); }
+        }
+        @keyframes float-text {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes text-wave {
+            0%, 100% { opacity: 0; transform: translateX(-100%); }
+            50% { opacity: 0.3; transform: translateX(0%); }
+        }
+        @keyframes text-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        /* Enhanced CTA Button */
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.2rem 2.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-colored);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1s forwards, pulse-glow 3s ease-in-out infinite 2s;
+        }
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.4), var(--glow);
+            color: white;
+        }
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: var(--shadow-colored); }
+            50% { box-shadow: 0 20px 40px rgba(139, 92, 246, 0.4), var(--glow); }
+        }
+        /* Enhanced Sections */
+        .section {
+            padding: 6rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            animation: title-glow 5s ease-in-out infinite alternate;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            animation: line-expand 2s ease-out;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+        }
+        @keyframes title-glow {
+            0% { filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.3)); }
+            100% { filter: drop-shadow(0 0 25px rgba(6, 214, 160, 0.5)); }
+        }
+        @keyframes line-expand {
+            0% { width: 0; opacity: 0; }
+            100% { width: 80px; opacity: 1; }
+        }
+        /* Enhanced About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+        .about-image {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0.1;
+            z-index: 1;
+            transition: opacity 0.3s ease;
+        }
+        .about-image:hover::before {
+            opacity: 0;
+        }
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .about-image:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-colored);
+        }
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        .about-content {
+            opacity: 0;
+            animation: slideInRight 1s ease-out 0.5s forwards;
+        }
+        .about-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .about-highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            position: relative;
+            animation: highlight-glow 3s ease-in-out infinite alternate;
+        }
+        @keyframes highlight-glow {
+            0% { filter: drop-shadow(0 0 5px rgba(139, 92, 246, 0.3)); }
+            100% { filter: drop-shadow(0 0 15px rgba(6, 214, 160, 0.4)); }
+        }
+        .about-actions {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.8rem;
+            background: var(--gradient-secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+        }
+        .btn-download:hover {
+            transform: translateY(-3px);
+            color: white;
+            box-shadow: 0 15px 35px rgba(236, 72, 153, 0.4);
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .social-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+        }
+        /* Enhanced Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        .skills-category {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: scaleIn 0.8s ease-out 0.5s forwards;
+        }
+        .skills-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.6s ease;
+        }
+        .skills-category:hover::before {
+            transform: scaleX(1);
+        }
+        .skills-category:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: var(--shadow-colored);
+        }
+        .skills-category h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+        .skill-item {
+            margin-bottom: 1.8rem;
+        }
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+        }
+        .skill-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .skill-percentage {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .skill-progress {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            transition: width 2.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-progress::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: progress-shine 2s ease-in-out infinite;
+        }
+        @keyframes progress-shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        /* Enhanced Experience Section */
+        .experience-content {
+            margin-top: 3rem;
+        }
+        .experience-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .experience-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            animation: scaleIn 0.8s ease-out 0.3s forwards;
+        }
+        .experience-image:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-colored);
+        }
+        .experience-image img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .experience-image:hover img {
+            transform: scale(1.05);
+        }
+        .experience-details {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+        .experience-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+        .experience-location {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+        .experience-modules {
+            margin-top: 2.5rem;
+        }
+        .experience-modules h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        .module-item {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .module-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(10px);
+        }
+        .module-icon {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-top: 0.2rem;
+        }
+        .module-content h5 {
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        .module-content p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        /* Enhanced Portfolio Section */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 0.6rem 1.8rem;
+            background: transparent;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            color: var(--text-secondary);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gradient-primary);
+            border-color: transparent;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        .portfolio-item {
+            background: var(--bg-card);
+            border-radius: 25px;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            opacity: 0;
+            animation: scaleIn 0.8s ease-out forwards;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-colored);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+        .portfolio-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .portfolio-item:hover .portfolio-image {
+            transform: scale(1.05);
+        }
+        .portfolio-content {
+            padding: 2rem;
+        }
+        .portfolio-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .portfolio-category {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .portfolio-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        /* Enhanced Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        .service-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: scaleIn 0.8s ease-out forwards;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-card);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: var(--shadow-colored);
+        }
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(10deg);
+            box-shadow: var(--glow);
+        }
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .service-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+        /* Enhanced Contact Section */
+        .contact-form {
+            max-width: 650px;
+            margin: 3rem auto 0;
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 25px 25px 0 0;
+        }
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            transform-origin: left top;
+        }
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Inter', sans-serif;
+            backdrop-filter: blur(10px);
+        }
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+            transform: translateY(-2px);
+        }
+        .form-input::placeholder, .form-textarea::placeholder {
+            color: var(--text-muted);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+        .btn-submit:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.4);
+        }
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        /* Enhanced Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes rotateIn {
+            from { opacity: 0; transform: rotate(-10deg) scale(0.9); }
+            to { opacity: 1; transform: rotate(0deg) scale(1); }
+        }
+        .fade-in { animation: fadeInUp 0.8s ease-out forwards; }
+        .slide-left { animation: slideInLeft 0.8s ease-out forwards; }
+        .slide-right { animation: slideInRight 0.8s ease-out forwards; }
+        .scale-in { animation: scaleIn 0.6s ease-out forwards; }
+        .rotate-in { animation: rotateIn 0.8s ease-out forwards; }
+        .text-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: textReveal 0.8s ease-out forwards;
+        }
+        @keyframes textReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Staggered animations */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        .stagger-6 { animation-delay: 0.6s; }
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--gradient-primary);
+            z-index: 9999;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 26, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-top: 1px solid rgba(139, 92, 246, 0.2);
+            }
+            .nav-menu.active { display: flex; }
+            .mobile-menu { display: flex; }
+            .hero-content { padding: 0 1rem; }
+            .section { padding-left: 1rem; padding-right: 1rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .about-actions { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+            .skills-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .portfolio-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .services-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .form-row { grid-template-columns: 1fr; gap: 1.5rem; }
+            .experience-images { grid-template-columns: 1fr; }
+            .portfolio-filters { gap: 0.5rem; }
+            .filter-btn { padding: 0.5rem 1.2rem; font-size: 0.9rem; }
+            .hero-title { font-size: clamp(2rem, 8vw, 3rem); }
+            .section-title { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+            .cta-button { padding: 1rem 2rem; font-size: 1rem; }
+        }
+        @media (max-width: 480px) {
+            .nav-container { padding: 0 1rem; }
+            .hero-content { padding: 0 0.5rem; }
+            .section { padding: 4rem 0.5rem; }
+            .contact-form { padding: 2rem 1.5rem; margin: 2rem auto 0; }
+            .skills-category { padding: 2rem; }
+            .service-card { padding: 2rem; }
+            .experience-details { padding: 2rem; }
+            .portfolio-content { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Gilmanusidki.</div>
+            <ul class="nav-menu">
+                <li><a href="#hero" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">Tentang</a></li>
+                <li><a href="#skills" class="nav-link">Keahlian</a></li>
+                <li><a href="#experience" class="nav-link">Pengalaman</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#services" class="nav-link">Layanan</a></li>
+                <li><a href="#contact" class="nav-link">Kontak</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title" data-text="Halo, Saya Gilmanusidki">Halo, Saya Gilmanusidki</h1>
+            <p class="hero-subtitle">Digital Marketing Specialist yang berfokus pada optimasi kampanye iklan dan strategi pemasaran digital yang menghasilkan ROI maksimal</p>
+            <a href="https://wa.me/6287841576269?text=Halo%2C%20saya%20tertarik%20dengan%20layanan%20Anda." target="_blank" class="cta-button">
+                <i class="bi bi-whatsapp"></i>
+                Hubungi via WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title">Tentang Saya</h2>
+        <p class="section-subtitle">Menggabungkan passion di bidang digital marketing dengan pengalaman praktis untuk menciptakan strategi yang efektif</p>
+                
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="profile.jpg" alt="Foto Profil Gilmanusidki">
+            </div>
+            <div class="about-content">
+                <p class="about-text">
+                    Saya memiliki ketertarikan besar di bidang media digital dan pemasaran. Berawal dari pengalaman di industri F&B, saya terbiasa mengelola operasional dan layanan pelanggan secara efektif.
+                </p>
+                <p class="about-text">
+                    Saat ini, saya fokus sebagai <span class="about-highlight">Advertising Specialist</span> di Amerta Digital, di mana saya mengoptimalkan kampanye iklan Shopee dengan strategi kreatif berbasis data. Tujuan saya adalah terus berkembang dan menciptakan dampak nyata melalui performa iklan yang efektif.
+                </p>
+                <div class="about-actions">
+                    <a href="CV GILMANUSIDKI 2025.pdf" class="btn-download">
+                        <i class="bi bi-download"></i>
+                        Unduh CV
+                    </a>
+                    <div class="social-links">
+                        <a href="https://www.tiktok.com/@gilmanshidqi?lang=id-ID" target="_blank" class="social-link">
+                            <i class="bi bi-tiktok"></i>
+                        </a>
+                        <a href="https://www.instagram.com/gilmanusidki/?hl=en" target="_blank" class="social-link">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/gilmanusidki-a144bb289/" target="_blank" class="social-link">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <h2 class="section-title">Keahlian Profesional</h2>
+        <p class="section-subtitle">Platform dan tools yang saya kuasai untuk menghasilkan performa terbaik</p>
+                
+        <div class="skills-grid">
+            <div class="skills-category stagger-1">
+                <h3>Platform & Marketplace</h3>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Shopee Seller Centre & Ads</span>
+                        <span class="skill-percentage">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="90"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Tokopedia Seller Centre</span>
+                        <span class="skill-percentage">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="85"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">TikTok Seller Centre & Ads</span>
+                        <span class="skill-percentage">65%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="65"></div>
+                    </div>
+                </div>
+            </div>
+                        
+            <div class="skills-category stagger-2">
+                <h3>Digital Marketing & Tools</h3>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Meta Ads (FB & IG)</span>
+                        <span class="skill-percentage">80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="80"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Google Ads</span>
+                        <span class="skill-percentage">70%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="70"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Excel & Spreadsheet</span>
+                        <span class="skill-percentage">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="85"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <h2 class="section-title">Pengalaman Mengajar & Pelatihan</h2>
+        <p class="section-subtitle">Berbagi pengetahuan dan mencetak talenta baru di bidang digital marketing</p>
+                
+        <div class="experience-content">
+            <div class="experience-images">
+                <div class="experience-image stagger-1">
+                    <img src="Gilman Ajar 1.jpg" alt="Sesi Pelatihan Shopee Ads">
+                </div>
+                <div class="experience-image stagger-2">
+                    <img src="Gilman Ajar2.jpg" alt="Tim Marketing di Yogyakarta">
+                </div>
+            </div>
+            <div class="experience-details">
+                <h3 class="experience-title">Pelatihan Intensif Shopee Ads dari Nol</h3>
+                <p class="experience-location">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    Perusahaan Klien - Yogyakarta, Indonesia
+                </p>
+                <p class="about-text">
+                    Saya dipercaya untuk membimbing tim marketing internal dalam menguasai Shopee Ads secara menyeluruh, mulai dari pemahaman dasar hingga mampu menjalankan strategi iklan secara mandiri dan efektif.
+                </p>
+                                
+                <div class="experience-modules">
+                    <h4>Materi yang Dicakup:</h4>
+                    <div class="module-item">
+                        <i class="bi bi-check-circle-fill module-icon"></i>
+                        <div class="module-content">
+                            <h5>Modul 1: Fondasi Data dengan Excel</h5>
+                            <p>Mengajarkan cara mengolah dan membaca data penjualan sebagai dasar pengambilan keputusan sebelum beriklan.</p>
+                        </div>
+                    </div>
+                    <div class="module-item">
+                        <i class="bi bi-check-circle-fill module-icon"></i>
+                        <div class="module-content">
+                            <h5>Modul 2: Eksekusi Iklan Strategis</h5>
+                            <p>Praktik langsung membuat, mengelola, dan mengoptimalkan berbagai jenis kampanye di Shopee Ads.</p>
+                        </div>
+                    </div>
+                    <div class="module-item">
+                        <i class="bi bi-check-circle-fill module-icon"></i>
+                        <div class="module-content">
+                            <h5>Modul 3: Pelaporan & Analisis Performa</h5>
+                            <p>Membimbing cara membuat laporan yang informatif dan menganalisis metrik iklan untuk strategi jangka panjang.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section">
+        <h2 class="section-title">Portfolio Proyek</h2>
+        <p class="section-subtitle">Beberapa hasil pekerjaan yang pernah saya kerjakan dengan hasil yang terukur</p>
+                
+        <div class="portfolio-filters">
+            <button class="filter-btn active" data-filter="*">Semua</button>
+            <button class="filter-btn" data-filter=".advertising">Advertising</button>
+            <button class="filter-btn" data-filter=".poster">Poster</button>
+            <button class="filter-btn" data-filter=".livestream">Live Streaming</button>
+        </div>
+                
+        <div class="portfolio-grid">
+            <div class="portfolio-item advertising stagger-1">
+                <img src="resultgizi.png" alt="Campaign Shopee Ads Gizi" class="portfolio-image">
+                <div class="portfolio-content">
+                    <h4 class="portfolio-title">Campaign Shopee Ads Gizi</h4>
+                    <p class="portfolio-category">Advertising</p>
+                    <p class="portfolio-description">Mengelola dan mengoptimalkan kampanye Iklan Pencarian dan Iklan Produk Serupa untuk meningkatkan penjualan serta visibilitas produk Gizi Herbal di platform Shopee.</p>
+                </div>
+            </div>
+                        
+            <div class="portfolio-item advertising stagger-2">
+                <img src="AMERTA.jpg" alt="Campaign Shopee Ads Amerta" class="portfolio-image">
+                <div class="portfolio-content">
+                    <h4 class="portfolio-title">Campaign Shopee Ads Amerta</h4>
+                    <p class="portfolio-category">Advertising</p>
+                    <p class="portfolio-description">Menganalisis performa iklan secara berkala, melakukan A/B testing pada materi iklan, dan menyesuaikan bidding untuk mencapai ROAS yang maksimal.</p>
+                </div>
+            </div>
+                        
+            <div class="portfolio-item advertising stagger-3">
+                <img src="resultnutrisi.png" alt="Campaign Shopping Nutrisi" class="portfolio-image">
+                <div class="portfolio-content">
+                    <h4 class="portfolio-title">Campaign Shopee Ads Shopping Nutrisi</h4>
+                    <p class="portfolio-category">Advertising</p>
+                    <p class="portfolio-description">Strategi penargetan audiens yang spesifik berdasarkan demografi dan perilaku belanja untuk memastikan iklan menjangkau calon pembeli yang paling relevan.</p>
+                </div>
+            </div>
+                        
+            <div class="portfolio-item poster stagger-4">
+                <img src="reselut design 1.jpeg" alt="Poster Design 1" class="portfolio-image">
+                <div class="portfolio-content">
+                    <h4 class="portfolio-title">Poster Promosi Tema Merah Kuning</h4>
+                    <p class="portfolio-category">Poster Design</p>
+                    <p class="portfolio-description">Membuat desain visual untuk promosi produk dengan kombinasi warna yang berani untuk menarik perhatian audiens di media sosial.</p>
+                </div>
+            </div>
+                        
+            <div class="portfolio-item poster stagger-5">
+                <img src="result design 2.jpeg" alt="Poster Design 2" class="portfolio-image">
+                <div class="portfolio-content">
+                    <h4 class="portfolio-title">Poster Promosi Tema Kuning Merah</h4>
+                    <p class="portfolio-category">Poster Design</p>
+                    <p class="portfolio-description">Layout poster yang dinamis dengan fokus pada tipografi yang jelas dan penempatan elemen grafis yang seimbang untuk penyampaian informasi yang efektif.</p>
+                </div>
+            </div>
+                        
+            <div class="portfolio-item poster stagger-6">
+                <img src="result design 3.jpeg" alt="Video Reels" class="portfolio-image">
+                <div class="portfolio-content">
+                    <h4 class="portfolio-title">Video Reels & Quotes</h4>
+                    <p class="portfolio-category">Video Content</p>
+                    <p class="portfolio-description">Memproduksi konten video singkat dan kutipan motivasi dalam format visual yang dirancang untuk meningkatkan engagement dan interaksi audiens.</p>
+                </div>
+            </div>
+                        
+            <div class="portfolio-item livestream stagger-1">
+                <img src="obs1.png" alt="Live E-Commerce Susu Urra" class="portfolio-image">
+                <div class="portfolio-content">
+                    <h4 class="portfolio-title">Live E-Commerce Susu Urra</h4>
+                    <p class="portfolio-category">Live Streaming</p>
+                    <p class="portfolio-description">Operator teknis menggunakan OBS Studio, memastikan kualitas audio dan video tetap stabil, serta mengelola tampilan grafis selama sesi live berlangsung.</p>
+                </div>
+            </div>
+                        
+            <div class="portfolio-item livestream stagger-2">
+                <img src="obs2.png" alt="Live E-Commerce Madu Fluba" class="portfolio-image">
+                <div class="portfolio-content">
+                    <h4 class="portfolio-title">Live E-Commerce Madu Fluba</h4>
+                    <p class="portfolio-category">Live Streaming</p>
+                    <p class="portfolio-description">Manajemen transisi antar adegan, menampilkan produk yang sedang dibahas, dan berinteraksi dengan komentar audiens melalui platform streaming.</p>
+                </div>
+            </div>
+                        
+            <div class="portfolio-item livestream stagger-3">
+                <img src="obs3.png" alt="Laporan Performa Host" class="portfolio-image">
+                <div class="portfolio-content">
+                    <h4 class="portfolio-title">Laporan Performa Host</h4>
+                    <p class="portfolio-category">Analytics</p>
+                    <p class="portfolio-description">Menyusun laporan bulanan yang menganalisis metrik kunci dari sesi live streaming untuk evaluasi performa dan optimasi strategi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <h2 class="section-title">Layanan yang Saya Tawarkan</h2>
+        <p class="section-subtitle">Solusi komprehensif untuk membantu bisnis Anda bertumbuh secara digital</p>
+                
+        <div class="services-grid">
+            <div class="service-card stagger-1">
+                <div class="service-icon">
+                    <i class="bi bi-palette-fill"></i>
+                </div>
+                <h4 class="service-title">Graphic Design</h4>
+                <p class="service-description">Desain grafis yang menarik dan profesional untuk kebutuhan branding, promosi, dan konten visual yang impactful.</p>
+            </div>
+                        
+            <div class="service-card stagger-2">
+                <div class="service-icon">
+                    <i class="bi bi-camera-reels-fill"></i>
+                </div>
+                <h4 class="service-title">Video Editing</h4>
+                <p class="service-description">Editing video profesional untuk iklan, konten sosial media, presentasi, dan kebutuhan multimedia lainnya.</p>
+            </div>
+                        
+            <div class="service-card stagger-3">
+                <div class="service-icon">
+                    <i class="bi bi-briefcase-fill"></i>
+                </div>
+                <h4 class="service-title">Branding & Identity</h4>
+                <p class="service-description">Membangun identitas merek yang kuat, konsisten, dan memorable di semua platform digital dan tradisional.</p>
+            </div>
+                        
+            <div class="service-card stagger-4">
+                <div class="service-icon">
+                    <i class="bi bi-megaphone-fill"></i>
+                </div>
+                <h4 class="service-title">Digital Advertising</h4>
+                <p class="service-description">Manajemen kampanye iklan yang efektif di Meta Ads, Google Ads, TikTok Ads, dan platform marketplace seperti Shopee.</p>
+            </div>
+                        
+            <div class="service-card stagger-5">
+                <div class="service-icon">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <h4 class="service-title">Campaign Analysis</h4>
+                <p class="service-description">Analisis mendalam terhadap performa kampanye dengan insights actionable untuk optimasi dan peningkatan ROI.</p>
+            </div>
+                        
+            <div class="service-card stagger-6">
+                <div class="service-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <h4 class="service-title">Training & Mentoring</h4>
+                <p class="service-description">Pelatihan intensif digital marketing untuk tim internal dengan pendekatan praktis dan hasil yang terukur.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title">Hubungi Saya</h2>
+        <p class="section-subtitle">Mari berdiskusi tentang proyek Anda dan bagaimana saya dapat membantu mencapai tujuan bisnis Anda.</p>
+        
+        <form class="contact-form" action="https://formspree.io/f/xovlegdn" method="POST">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name" class="form-label">Nama Lengkap</label>
+                    <input type="text" name="name" id="name" class="form-input" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="email" class="form-label">Alamat Email</label>
+                    <input type="email" name="_replyto" id="email" class="form-input" placeholder="Masukkan email Anda" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="subject" class="form-label">Subjek</label>
+                <input type="text" name="subject" id="subject" class="form-input" placeholder="Subjek pesan Anda" required>
+            </div>
+            <div class="form-group">
+                <label for="message" class="form-label">Pesan</label>
+                <textarea name="message" id="message" rows="6" class="form-textarea" placeholder="Tulis pesan Anda di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">
+                <i class="bi bi-send-fill"></i>
+                Kirim Pesan
+            </button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 Gilmanusidki. All Rights Reserved. Didesain dengan penuh semangat. ✨</p>
+    </footer>
+
+    <div class="scroll-progress"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Mobile Menu Toggle ---
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const navMenu = document.querySelector('.nav-menu');
+            mobileMenu.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navMenu.classList.contains('active')) {
+                        mobileMenu.classList.remove('active');
+                        navMenu.classList.remove('active');
+                    }
+                });
+            });
+
+            // --- Active Navigation Link on Scroll ---
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const onScroll = () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', onScroll);
+
+            // --- Skill Bars Animation ---
+            const skillObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const skillProgress = entry.target;
+                        const width = skillProgress.getAttribute('data-width');
+                        skillProgress.style.width = width + '%';
+                        observer.unobserve(skillProgress);
+                    }
+                });
+            }, { threshold: 0.5 });
+            document.querySelectorAll('.skill-progress').forEach(bar => {
+                skillObserver.observe(bar);
+            });
+
+            // --- Portfolio Filtering ---
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    portfolioItems.forEach(item => {
+                        item.style.animation = 'none';
+                        if (filterValue === '*' || item.classList.contains(filterValue.substring(1))) {
+                            item.style.display = 'block';
+                            void item.offsetWidth; // Trigger reflow to restart animation
+                            item.style.animation = 'scaleIn 0.6s ease-out forwards';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // --- Animate Elements on Scroll ---
+            const animatedElements = document.querySelectorAll('.section-subtitle, .about-content, .about-image, .skills-category, .experience-image, .experience-details, .portfolio-item, .service-card, .contact-form');
+            const animationObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'none';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            animatedElements.forEach(el => {
+                animationObserver.observe(el);
+            });
+            
+            // --- Scroll Progress Bar ---
+            const scrollProgressBar = document.querySelector('.scroll-progress');
+            const updateProgressBar = () => {
+                const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrollPercentage = (scrollTop / scrollHeight) * 100;
+                scrollProgressBar.style.width = scrollPercentage + '%';
+            };
+            window.addEventListener('scroll', updateProgressBar);
+            
+            // --- Navbar Scroll Effect ---
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.style.background = 'rgba(10, 10, 26, 0.95)';
+                    navbar.style.padding = '1rem 0';
+                } else {
+                    navbar.style.background = 'rgba(10, 10, 26, 0.9)';
+                    navbar.style.padding = '1.2rem 0';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

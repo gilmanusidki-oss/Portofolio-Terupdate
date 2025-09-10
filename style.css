@@ -1,0 +1,399 @@
+/*
+ * File: style.css
+ * Author: Gilmanusidki (Refactored for Maximum Contrast - Final)
+ * Description: Professional Dark Theme Portfolio Stylesheet
+*/
+
+/* 1. Pengaturan Variabel dan Dasar
+--------------------------------------------- */
+:root {
+    --primary-color: #4A90E2;       /* Biru cerah sebagai aksen */
+    --primary-hover: #5DA9FF;       /* Biru yang lebih terang saat hover */
+    --bg-dark: #121212;             /* Latar belakang utama (sangat gelap) */
+    --bg-surface: #1E1E1E;         /* Latar belakang untuk 'kartu' atau section */
+    --text-primary: #FFFFFF;         /* Teks utama (putih murni) */
+    --text-secondary: #E0E0E0;      /* Teks sekunder (ABU-ABU PALING TERANG) */
+    --border-color: #333333;       /* Warna border halus */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-weight: 400;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+
+/* 2. Tipografi dan Elemen Umum
+--------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 3rem;
+    color: var(--text-secondary); 
+}
+
+section {
+    padding: 6rem 0;
+}
+
+.bg-surface {
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.text-primary { 
+    color: var(--primary-color) !important; 
+}
+
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+
+/* 3. Tombol (Buttons)
+--------------------------------------------- */
+.btn {
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+    color: #fff;
+}
+
+.btn-outline-primary {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outline-primary:hover, .btn-outline-primary.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+
+
+/* 4. Navbar
+--------------------------------------------- */
+#navbar {
+    background-color: transparent;
+    padding: 20px 0;
+    transition: background-color 0.4s ease, padding 0.4s ease;
+}
+
+#navbar.scrolled {
+    background-color: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin: 0 10px;
+    position: relative;
+    padding-bottom: 8px;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover, .navbar .nav-link.active {
+    color: var(--text-primary);
+}
+
+.navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.navbar .nav-link:hover::after, .navbar .nav-link.active::after { 
+    width: 50%; 
+}
+
+.navbar-toggler { 
+    border-color: rgba(255, 255, 255, 0.1); 
+}
+
+.navbar-toggler-icon { 
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); 
+}
+
+
+/* 5. Section Specific Styles
+--------------------------------------------- */
+#hero {
+    background: linear-gradient(rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 0.9)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070') no-repeat center center/cover;
+    min-height: 100vh;
+}
+
+#hero h2 {
+    color: var(--text-secondary);
+}
+
+.about-img img { 
+    border: 5px solid var(--border-color); 
+}
+
+.social-icon {
+    display: inline-flex; justify-content: center; align-items: center;
+    width: 40px; height: 40px; border-radius: 50%;
+    background-color: var(--bg-surface); color: var(--text-secondary);
+    font-size: 1.2rem; margin-right: 10px; transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.skills-category-title {
+    font-size: 1.2rem; font-weight: 600; color: var(--text-primary);
+    margin-bottom: 2rem; padding-left: 15px; border-left: 3px solid var(--primary-color);
+}
+
+.progress { 
+    background-color: var(--bg-dark); 
+    border-radius: 5px; height: 10px; 
+}
+
+.progress-bar { 
+    background-color: var(--primary-color); 
+    transition: width 1s ease-in-out; 
+}
+
+.portfolio-wrap {
+    transition: all 0.3s ease-in-out; background-color: var(--bg-surface);
+    border: 1px solid var(--border-color); border-radius: 8px;
+    overflow: hidden; position: relative;
+}
+
+.portfolio-wrap:hover { 
+    transform: translateY(-8px); 
+    border-color: var(--primary-color); 
+}
+
+.portfolio-info {
+    opacity: 0; position: absolute; left: 0; right: 0; bottom: 0; top: 0;
+    background: linear-gradient(0deg, rgba(18,18,18,0.9) 0%, rgba(18,18,18,0.1) 100%);
+    padding: 20px; display: flex; flex-direction: column; justify-content: flex-end;
+    align-items: flex-start; transition: opacity 0.4s ease-in-out;
+}
+
+.portfolio-wrap:hover .portfolio-info { 
+    opacity: 1; 
+}
+
+.portfolio-info h4, .portfolio-info p {
+    position: relative; margin: 0;
+    transform: translateY(20px); transition: transform 0.4s ease-in-out;
+}
+
+.portfolio-info h4 { 
+    font-size: 1.2rem; font-weight: 700; color: var(--text-primary); 
+}
+
+.portfolio-info p { 
+    font-size: 0.9rem; color: var(--text-secondary); transition-delay: 0.1s; 
+}
+
+.portfolio-wrap:hover .portfolio-info h4,
+.portfolio-wrap:hover .portfolio-info p { 
+    transform: translateY(0); 
+}
+
+.service-box {
+    padding: 30px; background-color: var(--bg-surface);
+    border-radius: 10px; border: 1px solid var(--border-color);
+    transition: all 0.3s ease; height: 100%; text-align: center;
+}
+
+.service-box:hover { 
+    transform: translateY(-10px); 
+    border-color: var(--primary-color); 
+}
+
+.service-box .icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 60px; height: 60px; background-color: var(--primary-color);
+    color: #fff; font-size: 2rem; border-radius: 50%; margin-bottom: 1.5rem;
+}
+
+.service-title { 
+    font-size: 1.2rem; 
+    font-weight: 600; 
+    color: var(--text-primary); 
+    margin-bottom: 1rem;
+}
+
+.form-control {
+    background-color: var(--bg-surface); border: 1px solid var(--border-color);
+    color: var(--text-primary); padding: 12px 15px; border-radius: 8px;
+}
+
+.form-control:focus {
+    background-color: var(--bg-surface); border-color: var(--primary-color);
+    color: var(--text-primary); box-shadow: 0 0 0 0.25rem rgba(74, 144, 226, 0.25);
+}
+
+.form-control::placeholder { 
+    color: #888; 
+}
+
+footer { 
+    background-color: var(--bg-dark); 
+    border-top: 1px solid var(--border-color); 
+    padding: 2rem 0;
+}
+
+footer .copyright { 
+    color: var(--text-secondary); 
+    font-size: 0.9rem; 
+}
+
+/* 6. Experience Section Styling
+--------------------------------------------- */
+#experience {
+    background-color: var(--bg-dark);
+}
+
+.experience-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.experience-location {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+#experience h4 {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.experience-list .d-flex {
+    align-items: flex-start;
+}
+
+.experience-icon {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-right: 15px;
+    margin-top: 5px;
+}
+
+#experience h5 {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+/* 7. Lightbox Caption Styling
+--------------------------------------------- */
+.lb-data .lb-caption {
+    padding: 15px;
+    text-align: left;
+}
+
+.lb-data .lb-caption h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 10px 0;
+}
+
+.lb-data .lb-caption p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.lb-data .lb-number {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.lb-close, .lb-nav a.lb-prev, .lb-nav a.lb-next {
+    opacity: 0.8 !important;
+}
+
+.lb-data {
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+}
+
+/* 8. Contact Form Labels
+--------------------------------------------- */
+.contact-form .form-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
